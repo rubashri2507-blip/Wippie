@@ -1,0 +1,219 @@
+/* Mini Games Page Styles */
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.game-card {
+  padding: 1.5rem;
+}
+
+.game-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.game-card-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.game-score {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.game-score span {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Tic Tac Toe */
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-width: 240px;
+  margin: 0 auto 1rem;
+}
+
+.ttt-cell {
+  aspect-ratio: 1;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.ttt-cell:hover:not(.taken) {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+.ttt-cell.x { color: var(--primary); }
+.ttt-cell.o { color: var(--accent); }
+
+.ttt-cell.win {
+  background: rgba(16, 185, 129, 0.2);
+  animation: pulse 0.5s ease;
+}
+
+.ttt-status {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  min-height: 1.5rem;
+}
+
+/* Rock Paper Scissors */
+.rps-choices {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rps-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-tertiary);
+  font-size: 2rem;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+}
+
+.rps-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--primary);
+}
+
+.rps-btn.selected {
+  border-color: var(--primary);
+  background: rgba(99, 102, 241, 0.15);
+}
+
+.rps-result {
+  text-align: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  min-height: 60px;
+}
+
+.rps-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 2.5rem;
+}
+
+.rps-result-text {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+/* Memory Card Game */
+.memory-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 320px;
+  margin: 0 auto 1rem;
+}
+
+.memory-card-item {
+  aspect-ratio: 1;
+  perspective: 600px;
+  cursor: pointer;
+}
+
+.memory-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.memory-card-item.flipped .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-item.matched .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-front,
+.memory-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.memory-card-front {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: var(--text-inverse);
+  font-weight: 700;
+}
+
+.memory-card-back {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  transform: rotateY(180deg);
+}
+
+.memory-card-item.matched .memory-card-back {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: var(--success);
+}
+
+.memory-stats {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.memory-stats strong {
+  color: var(--primary);
+}
+
+.game-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .memory-board {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 100%;
+  }
+}

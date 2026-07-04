@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var theme = 'system';
+        var session = JSON.parse(localStorage.getItem('wippie_session'));
+        var uid = session && session.userId;
+        if (uid) {
+          var all = JSON.parse(localStorage.getItem('wippie_settings') || '{}');
+          var s = all[uid];
+          if (s && s.theme) theme = s.theme;
+          if (s && s.theme === 'custom' && s.customTheme) {
+            document.documentElement.setAttribute('data-theme', 'custom');
+            var vars = s.customTheme, css = '';
+            for (var k in vars) css += '--' + k + ':' + vars[k] + ';';
+            document.documentElement.setAttribute('style', css);
+          }
+        }
+        if (theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        if (theme !== 'custom') document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wippie Chat - Modern messaging app with chats, contacts, memories, games, and AI assistant">
+  <title>Wippie Chat - Connect Instantly</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/ai.css">
+  <style>
+    .hero-mockup-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-md, 12px);
+    }
+  </style>
+</head>
+<body class="landing-page">
+<nav class="landing-nav">
+  <div class="container">
+    <a href="index.html" class="landing-logo">
+      <div class="sidebar-logo-icon"><i data-lucide="message-circle"></i></div>
+      Wippie Chat
+    </a>
+    <div class="landing-nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+    </div>
+    <button class="mobile-nav-toggle btn-icon" id="mobileNavToggle" aria-label="Toggle menu">
+      <i data-lucide="menu"></i>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <i data-lucide="sparkles"></i>
+      Premium Messaging Experience
+    </div>
+    <h1>Connect with <span>Friends</span> Instantly</h1>
+    <p>Wippie Chat brings you a beautiful, fast, and secure messaging experience. Chat, save memories, play games, and get help from Buddy AI — all in one place.</p>
+    <div class="hero-buttons">
+      <a href="signup.html" class="btn btn-primary">Get Started Free</a>
+      <a href="login.html" class="btn btn-outline">Login</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-mockup glass-card">
+        <div class="mockup-header">
+          <span class="mockup-dot red"></span>
+          <span class="mockup-dot yellow"></span>
+          <span class="mockup-dot green"></span>
+        </div>
+        <img src="wc.png" alt="Wippie Chat preview" class="hero-mockup-image">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <h2 class="section-title">Everything You Need</h2>
+    <p class="section-subtitle">A complete messaging platform packed with features to keep you connected and entertained.</p>
+    <div class="features-grid">
+      <div class="feature-card glass-card animate-fade-in">
+        <div class="feature-icon"><i data-lucide="message-circle"></i></div>
+        <h3>Real-time Chat</h3>
+        <p>Send messages with delivery and read receipts. Pin messages and save favorites.</p>
+      </div>
+      <div class="feature-card glass-card animate-fade-in">
+        <div class="feature-icon"><i data-lucide="users"></i></div>
+        <h3>Contact Management</h3>
+        <p>Add, edit, favorite, and organize your contacts with ease.</p>
+      </div>
+      <div class="feature-card glass-card animate-fade-in">
+        <div class="feature-icon"><i data-lucide="bookmark"></i></div>
+        <h3>Memories</h3>
+        <p>Save special messages and revisit your favorite moments anytime.</p>
+      </div>
+      <div class="feature-card glass-card animate-fade-in">
+        <div class="feature-icon"><i data-lucide="gamepad-2"></i></div>
+        <h3>Mini Games</h3>
+        <p>Play Tic Tac Toe, Rock Paper Scissors, and Memory Card games.</p>
+      </div>
+      <div class="feature-card glass-card animate-fade-in">
+        <div class="feature-icon"><i data-lucide="bot"></i></div>
+        <h3>Buddy AI</h3>
+        <p>Your friendly AI assistant to guide you through every feature.</p>
+      </div>
+      <div class="feature-card glass-card animate-fade-in">
+        <div class="feature-icon"><i data-lucide="palette"></i></div>
+        <h3>Beautiful Themes</h3>
+        <p>Light, dark, and system themes with glassmorphism design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to Start Chatting?</h2>
+    <p>Join Wippie Chat today and experience messaging reimagined.</p>
+    <a href="signup.html" class="btn btn-primary">Create Free Account</a>
+  </div>
+</section>
+
+<footer class="landing-footer">
+  <div class="container">
+    <p>&copy; 2026 Wippie Chat. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/buddy-ai.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

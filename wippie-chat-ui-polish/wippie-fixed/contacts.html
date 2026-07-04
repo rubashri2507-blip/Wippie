@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var theme = 'system';
+        var session = JSON.parse(localStorage.getItem('wippie_session'));
+        var uid = session && session.userId;
+        if (uid) {
+          var all = JSON.parse(localStorage.getItem('wippie_settings') || '{}');
+          var s = all[uid];
+          if (s && s.theme) theme = s.theme;
+          if (s && s.theme === 'custom' && s.customTheme) {
+            document.documentElement.setAttribute('data-theme', 'custom');
+            var vars = s.customTheme, css = '';
+            for (var k in vars) css += '--' + k + ':' + vars[k] + ';';
+            document.documentElement.setAttribute('style', css);
+          }
+        }
+        if (theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        if (theme !== 'custom') document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacts - Wippie Chat</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/contacts.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body data-page="contacts">
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-logo">
+          <div class="sidebar-logo-icon"><i data-lucide="message-circle"></i></div>
+          Wippie Chat
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item" data-page="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="chats.html" class="nav-item" data-page="chats"><i data-lucide="message-circle"></i> Chats</a>
+        <a href="contacts.html" class="nav-item" data-page="contacts"><i data-lucide="users"></i> Contacts</a>
+        <a href="memories.html" class="nav-item" data-page="memories"><i data-lucide="bookmark"></i> Memories</a>
+        <a href="games.html" class="nav-item" data-page="games"><i data-lucide="gamepad-2"></i> Mini Games</a>
+        <a href="ai-assistant.html" class="nav-item" data-page="ai-assistant"><i data-lucide="bot"></i> AI Assistant</a>
+        <a href="profile.html" class="nav-item" data-page="profile"><i data-lucide="user"></i> Profile</a>
+        <a href="settings.html" class="nav-item" data-page="settings"><i data-lucide="settings"></i> Settings</a>
+      </nav>
+      <div class="sidebar-header sidebar-footer">
+        <div class="sidebar-user">
+          <img src="" alt="" class="avatar avatar-sm" id="sidebarUserAvatar">
+          <span id="sidebarUserName" class="sidebar-user-name"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-title">Contacts</h1>
+        <p class="page-subtitle">Manage your friends and start conversations</p>
+      </header>
+
+      <div class="contacts-layout">
+        <form class="add-contact-form glass-card" id="contactForm">
+          <h3 id="formTitle">Add Contact</h3>
+          <div class="form-group">
+            <label class="form-label" for="contactName">Friend Name</label>
+            <input class="form-input" type="text" id="contactName" name="name" placeholder="Enter name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactPhone">Phone Number</label>
+
+            <div class="phone-input">
+              <span class="country-code">🇮🇳 +91</span>
+              <input
+                      type="tel"
+                      id="contactPhone"
+                      name="phone"
+                      placeholder="9876543210"
+                      maxlength="10"
+                      inputmode="numeric"
+                      pattern="[6-9][0-9]{9}"
+                      required
+              >
+            </div>
+          </div>
+
+          <div class="form-actions-row">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Add Contact</button>
+            <button type="button" class="btn btn-secondary hidden" id="cancelEdit">Cancel</button>
+          </div>
+        </form>
+
+        <div class="contacts-list-section">
+          <div class="search-bar">
+            <i data-lucide="search"></i>
+            <input type="text" id="searchContacts" placeholder="Search contacts...">
+          </div>
+          <div class="contacts-grid" id="contactsGrid"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/buddy-ai.js"></script>
+  <script src="js/contacts.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const menuBtn = document.getElementById("mobileMenuBtn");
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+
+      if (menuBtn && sidebar) {
+
+        menuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          sidebar.classList.toggle("open");
+          overlay.classList.toggle("active");
+        });
+
+        overlay.addEventListener("click", function () {
+          sidebar.classList.remove("open");
+          overlay.classList.remove("active");
+        });
+
+        document.querySelectorAll(".sidebar .nav-item").forEach(item => {
+          item.addEventListener("click", function () {
+            if (window.innerWidth <= 768) {
+              sidebar.classList.remove("open");
+              overlay.classList.remove("active");
+            }
+          });
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768) {
+            sidebar.classList.remove("open");
+            overlay.classList.remove("active");
+          }
+        });
+
+      }
+
+    });
+  </script>
+</body>
+</html>

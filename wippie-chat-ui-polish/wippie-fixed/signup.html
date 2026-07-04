@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var theme = 'system';
+        var session = JSON.parse(localStorage.getItem('wippie_session'));
+        var uid = session && session.userId;
+        if (uid) {
+          var all = JSON.parse(localStorage.getItem('wippie_settings') || '{}');
+          var s = all[uid];
+          if (s && s.theme) theme = s.theme;
+          if (s && s.theme === 'custom' && s.customTheme) {
+            document.documentElement.setAttribute('data-theme', 'custom');
+            var vars = s.customTheme, css = '';
+            for (var k in vars) css += '--' + k + ':' + vars[k] + ';';
+            document.documentElement.setAttribute('style', css);
+          }
+        }
+        if (theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        if (theme !== 'custom') document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Wippie Chat</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body data-page="signup" class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card glass-card">
+      <div class="auth-logo">
+        <div class="auth-logo-icon"><i data-lucide="message-circle"></i></div>
+        <h1>Create Account</h1>
+        <p>Join Wippie Chat today</p>
+      </div>
+
+      <form class="auth-form" id="signupForm">
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input class="form-input" type="text" id="username" name="username" placeholder="Choose a username" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-input" type="password" id="password" name="password" placeholder="Create a password" required>
+          <div class="password-strength">
+            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+            <span class="strength-text" id="strengthText"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <input class="form-input" type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+
+      <div class="auth-divider">or continue with</div>
+      <div class="social-buttons">
+        <button type="button" class="social-btn"><i data-lucide="chrome"></i> Continue with Google</button>
+        <button type="button" class="social-btn"><i data-lucide="apple"></i> Continue with Apple</button>
+        <button type="button" class="social-btn"><i data-lucide="box"></i> Continue with Microsoft</button>
+      </div>
+
+      <p class="auth-footer">Already have an account? <a href="login.html">Login</a></p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/buddy-ai.js"></script>
+</body>
+</html>

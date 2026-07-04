@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var theme = 'system';
+        var session = JSON.parse(localStorage.getItem('wippie_session'));
+        var uid = session && session.userId;
+        if (uid) {
+          var all = JSON.parse(localStorage.getItem('wippie_settings') || '{}');
+          var s = all[uid];
+          if (s && s.theme) theme = s.theme;
+          if (s && s.theme === 'custom' && s.customTheme) {
+            document.documentElement.setAttribute('data-theme', 'custom');
+            var vars = s.customTheme, css = '';
+            for (var k in vars) css += '--' + k + ':' + vars[k] + ';';
+            document.documentElement.setAttribute('style', css);
+          }
+        }
+        if (theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        if (theme !== 'custom') document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Profile - Wippie Chat</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body data-page="create-profile" class="auth-page">
+  <div class="auth-container">
+    <div class="auth-card glass-card">
+      <div class="auth-logo">
+        <div class="auth-logo-icon"><i data-lucide="user-plus"></i></div>
+        <h1>Create Your Profile</h1>
+        <p>Tell us a bit about yourself</p>
+      </div>
+
+      <form class="auth-form" id="createProfileForm">
+        <div class="avatar-upload">
+          <img src="" alt="Profile preview" class="avatar-upload-preview" id="avatarPreview">
+          <label class="avatar-upload-btn" for="avatarInput">
+            <i data-lucide="camera"></i> Upload Photo
+          </label>
+          <input type="file" id="avatarInput" accept="image/*">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input class="form-input" type="text" id="username" name="username" placeholder="Your display name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone Number</label>
+          <input class="form-input" type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bio">Bio (max 3 lines)</label>
+          <textarea class="form-textarea" id="bio" name="bio" rows="3" placeholder="Tell friends about yourself..."></textarea>
+          <p class="bio-counter" id="bioCounter">0/3 lines</p>
+        </div>
+        <button type="submit" class="btn btn-primary">Complete Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/buddy-ai.js"></script>
+</body>
+</html>

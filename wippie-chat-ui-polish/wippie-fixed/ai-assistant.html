@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var theme = 'system';
+        var session = JSON.parse(localStorage.getItem('wippie_session'));
+        var uid = session && session.userId;
+        if (uid) {
+          var all = JSON.parse(localStorage.getItem('wippie_settings') || '{}');
+          var s = all[uid];
+          if (s && s.theme) theme = s.theme;
+          if (s && s.theme === 'custom' && s.customTheme) {
+            document.documentElement.setAttribute('data-theme', 'custom');
+            var vars = s.customTheme, css = '';
+            for (var k in vars) css += '--' + k + ':' + vars[k] + ';';
+            document.documentElement.setAttribute('style', css);
+          }
+        }
+        if (theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        if (theme !== 'custom') document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buddy AI - Wippie Chat</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body data-page="ai-assistant">
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-logo">
+          <div class="sidebar-logo-icon"><i data-lucide="message-circle"></i></div>
+          Wippie Chat
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item" data-page="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="chats.html" class="nav-item" data-page="chats"><i data-lucide="message-circle"></i> Chats</a>
+        <a href="contacts.html" class="nav-item" data-page="contacts"><i data-lucide="users"></i> Contacts</a>
+        <a href="memories.html" class="nav-item" data-page="memories"><i data-lucide="bookmark"></i> Memories</a>
+        <a href="games.html" class="nav-item" data-page="games"><i data-lucide="gamepad-2"></i> Mini Games</a>
+        <a href="ai-assistant.html" class="nav-item" data-page="ai-assistant"><i data-lucide="bot"></i> AI Assistant</a>
+        <a href="profile.html" class="nav-item" data-page="profile"><i data-lucide="user"></i> Profile</a>
+        <a href="settings.html" class="nav-item" data-page="settings"><i data-lucide="settings"></i> Settings</a>
+      </nav>
+      <div class="sidebar-header sidebar-footer">
+        <div class="sidebar-user">
+          <img src="" alt="" class="avatar avatar-sm" id="sidebarUserAvatar">
+          <span id="sidebarUserName" class="sidebar-user-name"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-title">Buddy AI</h1>
+        <p class="page-subtitle">Your friendly AI assistant</p>
+      </header>
+
+      <section class="ai-page-hero glass-card">
+        <div class="buddy-avatar">🤖</div>
+        <h2>Hi! I'm Buddy AI</h2>
+        <p>I'm here to help you navigate Wippie Chat, answer questions, and share tips!</p>
+      </section>
+
+      <div class="ai-chat-full glass-card">
+        <div class="buddy-ai-messages" id="aiPageMessages"></div>
+        <div class="buddy-typing" id="aiPageTyping"><span></span><span></span><span></span></div>
+        <div class="buddy-quick-actions" id="aiPageQuickActions"></div>
+        <div class="buddy-ai-input">
+          <input type="text" id="aiPageInput" placeholder="Ask Buddy anything..." autocomplete="off">
+          <button id="aiPageSend" aria-label="Send"><i data-lucide="send"></i></button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/buddy-ai.js"></script>
+  <script src="js/ai.js"></script>
+</body>
+</html>

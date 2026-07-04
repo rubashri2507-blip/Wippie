@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        var theme = 'system';
+        var session = JSON.parse(localStorage.getItem('wippie_session'));
+        var uid = session && session.userId;
+        if (uid) {
+          var all = JSON.parse(localStorage.getItem('wippie_settings') || '{}');
+          var s = all[uid];
+          if (s && s.theme) theme = s.theme;
+          if (s && s.theme === 'custom' && s.customTheme) {
+            document.documentElement.setAttribute('data-theme', 'custom');
+            var vars = s.customTheme, css = '';
+            for (var k in vars) css += '--' + k + ':' + vars[k] + ';';
+            document.documentElement.setAttribute('style', css);
+          }
+        }
+        if (theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        if (theme !== 'custom') document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Wippie Chat</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body data-page="settings">
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-logo">
+          <div class="sidebar-logo-icon"><i data-lucide="message-circle"></i></div>
+          Wippie Chat
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item" data-page="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="chats.html" class="nav-item" data-page="chats"><i data-lucide="message-circle"></i> Chats</a>
+        <a href="contacts.html" class="nav-item" data-page="contacts"><i data-lucide="users"></i> Contacts</a>
+        <a href="memories.html" class="nav-item" data-page="memories"><i data-lucide="bookmark"></i> Memories</a>
+        <a href="games.html" class="nav-item" data-page="games"><i data-lucide="gamepad-2"></i> Mini Games</a>
+        <a href="ai-assistant.html" class="nav-item" data-page="ai-assistant"><i data-lucide="bot"></i> AI Assistant</a>
+        <a href="profile.html" class="nav-item" data-page="profile"><i data-lucide="user"></i> Profile</a>
+        <a href="settings.html" class="nav-item" data-page="settings"><i data-lucide="settings"></i> Settings</a>
+      </nav>
+      <div class="sidebar-header sidebar-footer">
+        <div class="sidebar-user">
+          <img src="" alt="" class="avatar avatar-sm" id="sidebarUserAvatar">
+          <span id="sidebarUserName" class="sidebar-user-name"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-title">Settings</h1>
+        <p class="page-subtitle">Customize your Wippie Chat experience</p>
+      </header>
+
+      <div class="settings-sections">
+        <section class="settings-section glass-card">
+          <h3><i data-lucide="palette"></i> Appearance</h3>
+          <div class="theme-options" role="radiogroup" aria-label="Theme">
+            <div class="theme-option" data-theme="light" role="radio" tabindex="0" aria-checked="false">
+              <i data-lucide="sun"></i>
+              <span>Light</span>
+            </div>
+            <div class="theme-option" data-theme="dark" role="radio" tabindex="0" aria-checked="false">
+              <i data-lucide="moon"></i>
+              <span>Dark</span>
+            </div>
+            <div class="theme-option" data-theme="system" role="radio" tabindex="0" aria-checked="false">
+              <i data-lucide="monitor"></i>
+              <span>System</span>
+            </div>
+            <div class="theme-option" data-theme="oled" role="radio" tabindex="0" aria-checked="false">
+              <span class="theme-swatch" style="background:#000000"></span>
+              <span>OLED Black</span>
+            </div>
+            <div class="theme-option" data-theme="midnight" role="radio" tabindex="0" aria-checked="false">
+              <span class="theme-swatch" style="background:#0b1330"></span>
+              <span>Midnight Blue</span>
+            </div>
+            <div class="theme-option" data-theme="purple" role="radio" tabindex="0" aria-checked="false">
+              <span class="theme-swatch" style="background:#a855f7"></span>
+              <span>Purple</span>
+            </div>
+            <div class="theme-option" data-theme="green" role="radio" tabindex="0" aria-checked="false">
+              <span class="theme-swatch" style="background:#10b981"></span>
+              <span>Green</span>
+            </div>
+          </div>
+
+          <details class="custom-theme-builder" id="customThemeBuilder">
+            <summary><i data-lucide="chevron-right"></i> Create a custom theme</summary>
+            <div class="custom-theme-grid">
+              <div class="custom-color-field">
+                <input type="color" id="customPrimary" value="#6366f1">
+                <label for="customPrimary">Primary</label>
+              </div>
+              <div class="custom-color-field">
+                <input type="color" id="customSecondary" value="#8b5cf6">
+                <label for="customSecondary">Secondary</label>
+              </div>
+              <div class="custom-color-field">
+                <input type="color" id="customAccent" value="#ec4899">
+                <label for="customAccent">Accent</label>
+              </div>
+              <div class="custom-color-field">
+                <input type="color" id="customBgPrimary" value="#0f172a">
+                <label for="customBgPrimary">Background</label>
+              </div>
+              <div class="custom-color-field">
+                <input type="color" id="customBgSecondary" value="#1e293b">
+                <label for="customBgSecondary">Surface</label>
+              </div>
+              <div class="custom-color-field">
+                <input type="color" id="customTextPrimary" value="#f1f5f9">
+                <label for="customTextPrimary">Text</label>
+              </div>
+            </div>
+            <div class="custom-theme-actions">
+              <button class="btn btn-primary btn-sm" id="applyCustomThemeBtn">
+                <i data-lucide="check"></i> Apply Custom Theme
+              </button>
+              <button class="btn btn-outline btn-sm" id="resetCustomThemeBtn">
+                Reset
+              </button>
+            </div>
+          </details>
+        </section>
+
+        <section class="settings-section glass-card">
+          <h3><i data-lucide="bell"></i> Notifications</h3>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <label>Enable Notifications</label>
+              <p>Receive alerts for new messages</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="notificationsToggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <label>Sound</label>
+              <p>Play sound for notifications</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="soundToggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section glass-card">
+          <h3><i data-lucide="shield"></i> Privacy</h3>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <label>Profile Visibility</label>
+              <p>Who can see your profile</p>
+            </div>
+            <select class="settings-select" id="profileVisibility">
+              <option value="everyone">Everyone</option>
+              <option value="contacts">Contacts Only</option>
+              <option value="nobody">Nobody</option>
+            </select>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <label>Last Seen Visibility</label>
+              <p>Who can see when you were last online</p>
+            </div>
+            <select class="settings-select" id="lastSeenVisibility">
+              <option value="everyone">Everyone</option>
+              <option value="contacts">Contacts Only</option>
+              <option value="nobody">Nobody</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="settings-section glass-card">
+          <h3><i data-lucide="user-plus"></i> Friends</h3>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <label>Invite Friends</label>
+              <p>Share Wippie Chat with friends</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="inviteFriends">Copy Invite Link</button>
+          </div>
+        </section>
+
+        <section class="settings-section glass-card">
+          <h3><i data-lucide="ban"></i> Blocked Contacts</h3>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <label>View Blocked Contacts</label>
+              <p>Manage users you have blocked</p>
+            </div>
+            <a href="blocked-users.html" class="btn btn-secondary btn-sm">View Blocked</a>
+          </div>
+        </section>
+
+        <section class="settings-section glass-card">
+          <h3><i data-lucide="log-out"></i> Account</h3>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <label>Logout</label>
+              <p>Sign out of your account</p>
+            </div>
+            <button class="btn btn-danger btn-sm" id="logoutBtn"> Logout</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/buddy-ai.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

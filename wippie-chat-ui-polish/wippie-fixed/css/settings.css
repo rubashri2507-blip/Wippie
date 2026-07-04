@@ -1,0 +1,430 @@
+/* =========================
+   SETTINGS PAGE STYLES
+========================= */
+
+.settings-sections {
+  max-width: 640px;
+  width: 100%;
+}
+
+.settings-section {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.settings-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  margin: 0 0 1.25rem;
+
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.settings-section h3 i {
+  color: var(--primary);
+}
+
+/* =========================
+   SETTINGS ITEM
+========================= */
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  min-height: 72px;
+
+  padding: 1rem 0;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+.settings-item:last-child {
+  border-bottom: none;
+}
+
+.settings-item-info {
+  flex: 1;
+}
+
+.settings-item-info label {
+  display: block;
+  margin-bottom: 4px;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.settings-item-info p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* =========================
+   THEME OPTIONS
+========================= */
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 1rem;
+}
+
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 1rem;
+
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.theme-option:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.theme-option.active {
+  border-color: var(--primary);
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.theme-option:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.theme-option i {
+  font-size: 1.4rem;
+  color: var(--text-primary);
+}
+
+.theme-option span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Theme Preview Circle */
+
+.theme-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  margin-bottom: 6px;
+}
+
+/* =========================
+   CUSTOM THEME
+========================= */
+
+.custom-theme-builder {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+
+  border-top: 1px solid var(--border-color);
+}
+
+.custom-theme-builder summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  cursor: pointer;
+
+  list-style: none;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  color: var(--text-primary);
+}
+
+.custom-theme-builder summary::-webkit-details-marker {
+  display: none;
+}
+
+.custom-theme-builder summary i {
+  transition: transform 0.3s ease;
+}
+
+.custom-theme-builder[open] summary i {
+  transform: rotate(90deg);
+}
+
+.custom-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+
+  margin-top: 1.2rem;
+}
+
+.custom-color-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.custom-color-field label {
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.custom-color-field input[type="color"] {
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.custom-theme-actions {
+  display: flex;
+  gap: 0.75rem;
+
+  flex-wrap: wrap;
+
+  margin-top: 1.5rem;
+}
+
+/* =========================
+   TOGGLE SWITCH
+========================= */
+
+.toggle-switch {
+  position: relative;
+
+  width: 50px;
+  height: 28px;
+
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+
+  background: var(--bg-tertiary);
+
+  border-radius: 50px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.toggle-slider::before {
+  content: "";
+
+  position: absolute;
+
+  width: 22px;
+  height: 22px;
+
+  left: 3px;
+  bottom: 3px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  transition: 0.3s;
+
+  box-shadow: var(--shadow-sm);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--primary);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+
+/* =========================
+   SELECT
+========================= */
+
+.settings-select {
+  min-width: 170px;
+
+  padding: 10px 14px;
+
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+
+  outline: none;
+}
+
+.settings-select:focus {
+  border-color: var(--primary);
+}
+
+/* =========================
+   BLOCKED USERS
+========================= */
+
+.blocked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.blocked-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  padding: 1rem 1.2rem;
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  background: var(--bg-secondary);
+}
+
+.blocked-item-info {
+  flex: 1;
+}
+
+.blocked-item-info h4 {
+  margin: 0 0 4px;
+
+  font-size: 0.95rem;
+
+  color: var(--text-primary);
+}
+
+.blocked-item-info p {
+  margin: 0;
+
+  font-size: 0.82rem;
+
+  color: var(--text-secondary);
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+.logout-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+
+  border-top: 1px solid var(--border-color);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width:768px){
+
+  .settings-sections{
+    max-width:100%;
+  }
+
+  .settings-section{
+    padding:1.25rem;
+  }
+
+  .settings-item{
+    flex-wrap:wrap;
+    align-items:flex-start;
+  }
+
+  .theme-options{
+    grid-template-columns:repeat(auto-fit,minmax(80px,1fr));
+  }
+
+  .custom-theme-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .settings-select{
+    width:100%;
+  }
+
+}
+
+@media (max-width:480px){
+
+  .settings-section{
+    padding:1rem;
+  }
+
+  .settings-item{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:1rem;
+  }
+
+  .theme-options{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .custom-theme-grid{
+    grid-template-columns:1fr;
+  }
+
+  .custom-theme-actions{
+    flex-direction:column;
+  }
+
+  .custom-theme-actions .btn{
+    width:100%;
+  }
+
+  .settings-select{
+    width:100%;
+  }
+
+  .blocked-item{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+}
